@@ -168,3 +168,11 @@ body.earth #satKey { opacity: 1; }
 #loading { position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 40; font-family: var(--font-mono); color: var(--cyan); letter-spacing: .3em; font-size: 14px; transition: opacity .6s; pointer-events: none; }
 body.ready #loading { opacity: 0; }
 body:not(.ready) #gate { opacity: 0; }
+
+/* ---------- 手機提示 ---------- */
+#mobile { position: fixed; inset: 0; z-index: 60; display: none; place-items: center; background: rgba(4,0,14,.86); backdrop-filter: blur(4px); padding: 24px; }
+body.mobile #mobile { display: grid; }
+#mobile > div { max-width: 340px; border: 1px solid var(--cyan); background: rgba(5,3,18,.92); padding: 26px 24px; text-align: center; box-shadow: 0 0 24px rgba(0,240,255,.25); }
+#mobile b { display: block; font-size: 22px; color: var(--yellow); margin-bottom: 10px; }
+#mobile p { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,.85); margin: 0 0 18px; }
+#mobile button { font: inherit; font-size: 15px; color: #05030c; background: var(--cyan); border: 0; padding: 10px 22px; min-height: 44px; cursor: pointer; }

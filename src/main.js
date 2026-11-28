@@ -311,7 +311,12 @@ function start() {
   scrollTo(0, 0); document.body.classList.add("started"); setMode();
   AU.init(BASE); sndUI();
 }
-addEventListener("pointerdown", e => { if (!started && e.button === 0 && !(e.target.closest && e.target.closest("#brand, #snd"))) start(); });
+addEventListener("pointerdown", e => { if (!started && e.button === 0 && !(e.target.closest && e.target.closest("#brand, #snd, #mobile"))) start(); });
+// 手機、平板：先提示建議用電腦看
+if ((matchMedia("(pointer: coarse)").matches && Math.min(innerWidth, innerHeight) < 900) || innerWidth < 700) {
+  document.body.classList.add("mobile");
+  $("mobileGo").addEventListener("click", e => { e.stopPropagation(); document.body.classList.remove("mobile"); });
+}
 const snd = $("snd");
 function sndUI() { snd.classList.toggle("off", AU.muted); snd.textContent = AU.muted ? "♪ MUTED · M" : "♪ SOUND · M"; }
 function toggleSound() { AU.toggle(); sndUI(); }
