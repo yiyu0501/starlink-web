@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlink 低軌衛星</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<canvas class="view" id="cv" aria-label="火箭從霓虹雨夜城市發射，之後進入太陽系，每顆星球是報告的一段" role="img"></canvas>
+<div class="fadeBlack" id="fade"></div>
+
+<button id="brand" class="brand" type="button" aria-label="Starlink 標誌，點一下火箭會點火">
+  <svg viewBox="0 0 40 110" aria-hidden="true">
+    <g class="flame"><path d="M14 74 L26 74 L20 104 Z" fill="url(#fg)"/><path d="M16.5 74 L23.5 74 L20 92 Z" fill="#fff"/></g>
+    <defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcee0a"/><stop offset="1" stop-color="#ff28aa" stop-opacity="0"/></linearGradient></defs>
+    <path d="M12 72 V22 Q12 2 20 -4 Q28 2 28 22 V72 Z" fill="none" stroke="#00f0ff" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M12 16 L5 27 L12 31 M28 16 L35 27 L28 31" fill="none" stroke="#fcee0a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M12 54 L3 70 L12 72 M28 54 L37 70 L28 72" fill="none" stroke="#fcee0a" stroke-width="3" stroke-linejoin="round"/>
+  </svg>
+  <span>
+    <span class="word" data-text="STARLINK" id="word">STARLINK</span>
+    <span class="bars"><i></i><i></i></span>
+    <span class="sub">LEO BROADBAND // 480 KM</span>
+  </span>
+</button>
+
+<div id="caption" aria-live="polite"><span class="onair">ON AIR</span><p id="capText"></p></div>
+
+<div id="hud" aria-hidden="true">
+  <div class="gauges">
+    <div class="gauge" style="color:var(--cyan)"><svg viewBox="0 0 120 104"><circle cx="60" cy="56" r="44" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="7" stroke-dasharray="207 300" transform="rotate(135 60 56)"/><circle id="gSpd" cx="60" cy="56" r="44" fill="none" stroke="#00f0ff" stroke-width="7" stroke-dasharray="0 300" transform="rotate(135 60 56)" style="filter:drop-shadow(0 0 5px #00f0ff)"/><text class="v" id="tSpd" x="60" y="60" text-anchor="middle">0</text><text class="u" x="60" y="78" text-anchor="middle" fill="#00f0ff">KM/H</text></svg><div class="lbl">SPEED</div></div>
+    <div class="gauge" style="color:var(--pink)"><svg viewBox="0 0 120 104"><circle cx="60" cy="56" r="44" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="7" stroke-dasharray="207 300" transform="rotate(135 60 56)"/><circle id="gAlt" cx="60" cy="56" r="44" fill="none" stroke="#ff28aa" stroke-width="7" stroke-dasharray="0 300" transform="rotate(135 60 56)" style="filter:drop-shadow(0 0 5px #ff28aa)"/><text class="v" id="tAlt" x="60" y="60" text-anchor="middle">0</text><text class="u" x="60" y="78" text-anchor="middle" fill="#ff28aa">KM</text></svg><div class="lbl">ALTITUDE</div></div>
+  </div>
+  <div class="tl"><div class="clock" id="clock">T- 00:00:10</div><div class="track"><div class="fill" id="tlFill"></div></div></div>
+  <div class="stages"><span class="k">STAGE 1</span><span id="st1">READY</span><span class="k">STAGE 2</span><span id="st2">STANDBY</span><span class="k">MODE</span><span id="mode">STANDBY</span><span class="live">LIVE</span></div>
+</div>
+
+<div id="labels"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<aside id="panel" aria-live="polite"></aside>
+<div id="qcards"></div>
+<button id="back" type="button">← Back to Solar System</button>
+<div id="credit">Textures: NASA Earth Observatory, NASA SVS, Solar System Scope (CC BY 4.0)・3D models: Space Radar (MIT)<br>軌道資料 CelesTrak 2026/11・展示 6,604 顆</div>
+<div id="satKey" aria-hidden="true"></div>
+<div id="gate"><b>CLICK OR PRESS ANY KEY</b><span>SOUND ON · PRESS M TO MUTE</span></div>
+<button id="snd" type="button" aria-label="切換聲音">♪ SOUND · M</button>
+<canvas id="lk" aria-hidden="true"></canvas>
+<div id="sys" aria-hidden="true"><div><div class="hd">SYSTEM CHECK</div><div class="row"><span>ORBIT</span><i>✓</i></div><div class="row"><span>LINK</span><i>✓</i></div><div class="row"><span>SIGNAL</span><i>✓</i></div></div></div>
+<div class="nogl" id="nogl">這個瀏覽器不支援 WebGL2，3D 畫面無法顯示。</div>
+
+<section id="intro" aria-label="開場：往下滑播放發射"></section>
+
+<div id="loading">LOADING<span id="loadPct"></span></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
