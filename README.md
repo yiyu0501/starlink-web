@@ -36,6 +36,17 @@
 
 例如，原型讓觀眾一路靠捲動控制。考慮到上台時需要同時講話與操作簡報筆，我把開場定為可自動播放、隨時接回控制，進入太陽系後再由講者決定何時換章節。音效也經過取捨，保留開場的音樂與轉場音效，太空段落取消持續播放的背景音樂，留出講述空間。
 
+## 文件與成果
+
+| 文件 | 內容 |
+| --- | --- |
+| [課堂繳交簡報（PDF）](docs/slides/Starlink_ITM_slides_v2.5_20261129.pdf) | 22 頁，網頁各段的關鍵畫面 |
+| [開發日誌](docs/notes/開發日誌.md) | 版本演進、重要決定、卡片數字查證 |
+| [內容資料庫](docs/notes/內容資料庫.md) | 每張卡片的素材與來源網址 |
+| [設計決定](docs/notes/設計決定.md) | 早期的風格與分鏡定案 |
+| [卡片與操作設計](docs/notes/卡片與操作設計.md) | 早期的章節規劃與防誤觸設計 |
+| [3D 模型授權](docs/notes/3D模型授權.md) | 模型來源、授權與使用方式 |
+
 ## 技術與本機預覽
 
 專案使用 Vite、Three.js 和 Web Audio。內容、發射場景、太陽系與軌道運算分別放在 `src/content.js`、`src/launch.js`、`src/space.js` 和 `src/satellites.js`／`src/sgp4.js`。推送到 `main` 後，由 [GitHub Actions](.github/workflows/deploy.yml) 建置並發布至 GitHub Pages。
