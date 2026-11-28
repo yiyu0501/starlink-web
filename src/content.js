@@ -57,7 +57,7 @@ export const INFO = {
  },
  "2": {
   "nums": [["480km", "2026 年起的工作高度"], ["4,400顆", "今年從 550km 往下移的衛星"]],
-  "bul": ["衛星先放在比較低的軌道，檢查沒問題再自己爬升", "降到 480km 後，壞掉的衛星幾個月內就會落入大氣燒掉", "一層層軌道、不同傾角，負責不同緯度"],
+  "bul": ["衛星先放在比較低的軌道，檢查沒問題再自己爬升", "壞掉的衛星幾個月內就會掉回大氣燒掉", "一層層軌道、不同傾角，負責不同緯度"],
   "src": {"t": "來源 Spaceflight Now 2023/4/19・Satnews 2026/1/1", "u": "https://satnews.com/2026/01/01/starlink-initiates-orbital-lowering-of-4400-satellites-to-mitigate-debris-risks/"}
  },
  "3": {
