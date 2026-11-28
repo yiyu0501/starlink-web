@@ -1,35 +1,47 @@
-# Starlink 低軌衛星｜互動網頁簡報 v6.0
+# Starlink 低軌衛星｜3D 互動簡報
 
-創新與科技管理課堂報告。開場是霓虹雨夜的 Falcon 9 發射（一二級分離、拋整流罩），之後進入太陽系，每顆星球是報告的一段。
+**[開啟展示網站](https://yiyu0501.github.io/starlink-web/)** · 公開瀏覽，無須登入
 
-## 操作
-- 開始畫面：按滑鼠、鍵盤或簡報筆開始；開場約 50 秒自動播放
-- 滾輪、觸控或簡報筆：改成手動
-- 太陽系：滾輪／方向鍵／簡報筆依序切換星球，點星球直接跳，Esc 回全景
-- M：靜音
+**專案主導**　Eric（[@yiyu0501](https://github.com/yiyu0501)）  
+**專案類型**　互動設計 · 3D 網頁 · AI 協作
 
-## 開發
+這是我為一場 10 分鐘英文課堂報告設計的互動網站，主題是 SpaceX 如何用火箭部署 Starlink，並把低軌衛星變成通訊網路。我讓觀眾從霓虹雨夜的 Falcon 9 發射場出發，跟著火箭進入太空，再以太陽系作為章節導覽，依序探索發射、衛星部署、網路運作、手機直連與產業競爭。地球場景以 CelesTrak 的展示用資料和 SGP4 推算呈現 6,604 顆衛星的軌道位置。
+
+## 如何體驗
+
+- 點一下畫面或按任意鍵開始。發射動畫約 50 秒，也可以滑動或用簡報筆切換成手動操作。
+- 進入太陽系後，用方向鍵、滾輪或簡報筆依序切換章節，也可以直接點選星球。
+- 按 `Esc` 回到太陽系全景，按 `M` 靜音。
+
+## 我做的設計決策
+
+| 設計決策 | 要解決的問題 |
+| --- | --- |
+| 開場用桃紅與青色的霓虹、濕地反光和倒數儀表。進入太空後改用較安靜的畫面與黃青配色。 | 讓發射場的緊張感和後段的資訊閱讀各有自己的節奏。 |
+| 開場可自動播放，一旦操作便切到手動。太陽系章節同時支援線性順序與自由點選。 | 同一個網站能配合台上講述，也能讓觀眾在報告後自行探索。 |
+| 在「SpaceX」和「Starlink 如何運作」之間補上「火箭」與「衛星部署」。 | 讓觀眾先理解衛星怎麼上去、怎麼形成星系，再談速度、延遲和商業應用。 |
+| 比較延伸既有 WebGL 原型、改用 Three.js，以及使用遊戲引擎後，選擇 Three.js 搭配 3D 模型。 | 取得需要的場景細節與鏡頭控制，同時保留用瀏覽器直接展示的方式。 |
+
+## 我如何與 AI 協作
+
+我負責定義報告目標、敘事順序、視覺方向和操作方式，決定哪些功能值得投入，並逐版試用成品、提出修改意見。Claude 協助做原型與實作 3D 場景、互動和音效，ChatGPT 協助整理卡片內容與來源、搜尋可用的模型素材，以及部署網站。我把原型、正式展示和課堂繳交分開安排，現場用互動網頁呈現，另外準備 PDF 供課堂繳交。
+
+例如，原型讓觀眾一路靠捲動控制。考慮到上台時需要同時講話與操作簡報筆，我把開場定為可自動播放、隨時接回控制，進入太陽系後再由講者決定何時換章節。音效也經過取捨，保留開場的音樂與轉場音效，太空段落取消持續播放的背景音樂，留出講述空間。
+
+## 技術與本機預覽
+
+專案使用 Vite、Three.js 和 Web Audio。內容、發射場景、太陽系與軌道運算分別放在 `src/content.js`、`src/launch.js`、`src/space.js` 和 `src/satellites.js`／`src/sgp4.js`。推送到 `main` 後，由 [GitHub Actions](.github/workflows/deploy.yml) 建置並發布至 GitHub Pages。
+
 ```bash
-npm install
-npm run dev      # 本機預覽
-npm run build    # 輸出到 dist/
+npm ci
+npm run dev
+npm run build
 ```
 
-## 檔案
-| 位置 | 內容 |
-|---|---|
-| `src/content.js` | 卡片文字、問題卡、口白、來源（改內容只要改這裡） |
-| `src/launch.js` | 開場發射場景 |
-| `src/space.js` | 太陽系 |
-| `src/satellites.js`、`src/sgp4.js` | 真實 Starlink 衛星（CelesTrak GP 資料＋SGP4） |
-| `src/audio.js` | 背景音樂與音效 |
-| `public/audio/` | 放 `bgm_intro.mp3`、`bgm_space.mp3` 就會改播自選音樂（要確認授權） |
+## 資料與素材
 
-## 發布到 GitHub Pages
-推到 `main` 分支後，GitHub Actions 會自動建置。第一次要在 repo 的 Settings → Pages 把 Source 設成 GitHub Actions。
-
-## 素材授權
-- Falcon 9、Starlink 3D 模型：Space Radar（spaceradar.ai），MIT License，見 `public/models/`
-- 星球貼圖：Solar System Scope（CC BY 4.0）；地球貼圖：NASA
-- 軌道資料：CelesTrak GP（展示用子集 6,604 顆，非完整星系）
-- 模型與網頁皆非 SpaceX 官方，也不代表 SpaceX 背書
+- Falcon 9 與 Starlink 3D 模型由 Space Radar 提供，採 MIT 授權。各模型的署名和授權檔見 [模型目錄](public/models/)。
+- 星球與地球貼圖來源包括 NASA Earth Observatory、NASA SVS 與 Solar System Scope（CC BY 4.0）。網站頁尾保留來源標示。
+- 衛星軌道資料來自 CelesTrak GP。專案使用固定的展示用子集，涵蓋 6,604 顆衛星，數量與位置會隨資料期別而異。  
+  [展示資料檔](public/data/starlink_gp_demo_subset_v1.0_20261128.csv)
+- 這是獨立的課程與作品集專案，與 SpaceX 無隸屬或背書關係。
