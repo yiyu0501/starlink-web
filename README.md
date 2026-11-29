@@ -40,7 +40,7 @@
 
 | 文件 | 內容 |
 | --- | --- |
-| [課堂繳交簡報（PDF）](docs/slides/Starlink_ITM_slides_v2.5_20261129.pdf) | 22 頁，網頁各段的關鍵畫面 |
+| [課堂繳交簡報（PDF）](docs/slides/Starlink_ITM_slides_v3.0_20261129.pdf) | 22 頁，網頁各段的關鍵畫面 |
 | [開發日誌](docs/notes/開發日誌.md) | 版本演進、重要決定、卡片數字查證 |
 | [內容資料庫](docs/notes/內容資料庫.md) | 每張卡片的素材與來源網址 |
 | [設計決定](docs/notes/設計決定.md) | 早期的風格與分鏡定案 |
